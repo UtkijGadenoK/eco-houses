@@ -1,0 +1,300 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2d1f;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(169, 220, 140, 0.45),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(66, 135, 94, 0.35),
+      transparent 35%
+    ),
+    #eef4e6;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Page title */
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: 42px;
+  color: #315c2b;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Add student block */
+.add-box {
+  display: flex;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(45, 83, 45, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+/* Input */
+.add-box__input {
+  min-width: 320px;
+  padding: 10px 16px;
+  border: 2px solid #7aa66a;
+  border-radius: 14px;
+  background: #fbfff7;
+  color: #1f2d1f;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.add-box__input:focus {
+  outline: none;
+  border-color: #3d7a3d;
+  box-shadow: 0 0 0 4px rgba(97, 150, 85, 0.2);
+}
+
+/* House buttons */
+.add-box__btn {
+  min-width: 230px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.add-box__btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.add-box__btn:active {
+  transform: scale(0.95);
+}
+
+/* Forest Rangers button */
+.add-box__btn:nth-child(2) {
+  background: linear-gradient(135deg, #2f5d31, #6d9f4f);
+}
+
+/* Green Guardians button */
+.add-box__btn:nth-child(3) {
+  background: linear-gradient(135deg, #2e8b57, #8bc34a);
+}
+
+/* Sun Keepers button */
+.add-box__btn:nth-child(4) {
+  background: linear-gradient(135deg, #f39c12, #ffd54f);
+  color: #4a3300;
+}
+
+/* Water Protectors button */
+.add-box__btn:nth-child(5) {
+  background: linear-gradient(135deg, #2d8fd5, #6ec6ff);
+}
+
+/* Houses grid */
+.houses-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  height: calc(70vh);
+}
+
+/* House list */
+.list {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  margin: 0;
+  padding: 18px 18px 18px;
+
+  list-style-type: none;
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-position: center bottom 55px;
+  background-size: 170px;
+  background-repeat: no-repeat;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px rgba(40, 70, 40, 0.18);
+  transition: 0.3s;
+  counter-reset: student-counter;
+}
+
+.list:hover {
+  transform: translateY(-8px);
+  background-size: 230px;
+  box-shadow: 0 18px 35px rgba(40, 70, 40, 0.25);
+}
+
+/* Light overlay for readability */
+.list::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.2)
+  );
+}
+
+.list > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* House label */
+.list::after {
+  position: sticky;
+  bottom: 0;
+  right: 16px;
+  z-index: 5;
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.95;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Forest Rangers */
+.list_forest {
+  background-image: url(img/forest_rangers.png);
+  border-color: #4f7d3a;
+}
+
+.list_forest::after {
+  content: 'Forest Rangers';
+  background: #315c2b;
+}
+
+/* Green Guardians */
+.list_green {
+  background-image: url(img/green_guardians.png);
+  border-color: #3f8f4f;
+}
+
+.list_green::after {
+  content: 'Green Guardians';
+  background: #2f7d46;
+}
+
+/* Sun Keepers */
+.list_sun {
+  background-image: url(img/sun_keepers.png);
+  border-color: #e7a823;
+}
+
+.list_sun::after {
+  content: 'Sun Keepers';
+  background: #d88900;
+}
+
+/* Water Protectors */
+.list_water {
+  background-image: url(img/water_protectors.png);
+  border-color: #2980b9;
+}
+
+.list_water::after {
+  content: 'Water Protectors';
+  background: #1f6f9f;
+}
+
+/* Student card */
+.student-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+
+  margin-bottom: 4px;
+  padding: 4px 6px;
+
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+
+  color: #1f2d1f;
+  font-size: 12px;
+  font-weight: 500;
+
+  border-left: none;
+  animation: none;
+}
+
+.student-item:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.student-item__actions {
+  display: flex;
+  gap: 3px;
+}
+
+/* Edit / Delete buttons */
+.student-item__btn {
+  padding: 3px 5px;
+  border: none;
+  border-radius: 6px;
+  background: #dbe8c8;
+  color: #1f2d1f;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.student-item__btn:hover {
+  background: #b7d49a;
+  transform: scale(1.1);
+}
+
+.student-item__btn:active {
+  transform: scale(0.95);
+}
+
+.student-item span::before {
+  counter-increment: student-counter;
+  content: counter(student-counter) '. ';
+  font-weight: bold;
+  color: #315c2b;
+}
+
+/* Animation */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
