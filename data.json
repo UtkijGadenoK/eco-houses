@@ -1,0 +1,34 @@
+{
+  "school": "ISP",
+  "lastUpdated": "06 Dec 2026 15:24",
+  "houses": [
+    {
+      "rank": 1,
+      "name": "Water Protectors",
+      "students": 72,
+      "totalPoints": 218.33,
+      "weeklyPoints": null
+    },
+    {
+      "rank": 2,
+      "name": "Sun Keepers",
+      "students": 74,
+      "totalPoints": 158,
+      "weeklyPoints": null
+    },
+    {
+      "rank": 3,
+      "name": "Green Guardians",
+      "students": 67,
+      "totalPoints": 137.67,
+      "weeklyPoints": null
+    },
+    {
+      "rank": 4,
+      "name": "Forest Rangers",
+      "students": 67,
+      "totalPoints": 95,
+      "weeklyPoints": null
+    }
+  ]
+}
