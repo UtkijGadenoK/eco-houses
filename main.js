@@ -1,172 +1,471 @@
-//create button
-function getButton(text, className) {
-  let button = document.createElement('button');
-  button.classList.add(className);
-  button.textContent = text;
-  return button;
+// ========================================
+// GOOGLE APPS SCRIPT API
+// ========================================
+
+const API_URL = 'YOUR_WEB_APP_URL';
+
+const REFRESH_INTERVAL = 300000;
+
+// ========================================
+// ECO HOUSES
+// ========================================
+
+const houses = [
+  {
+    name: 'Forest Rangers',
+    className: 'list_forest',
+    image: 'img/forest_rangers.png',
+  },
+
+  {
+    name: 'Green Guardians',
+    className: 'list_green',
+    image: 'img/green_guardians.png',
+  },
+
+  {
+    name: 'Sun Keepers',
+    className: 'list_sun',
+    image: 'img/sun_keepers.png',
+  },
+
+  {
+    name: 'Water Protectors',
+    className: 'list_water',
+    image: 'img/water_protectors.png',
+  },
+];
+
+// ========================================
+// UNIVERSAL ELEMENT FUNCTION
+// ========================================
+
+function getElement(tag, className, text = '') {
+  const element = document.createElement(tag);
+
+  element.className = className;
+  element.textContent = text;
+
+  return element;
 }
 
-//add box
-let addBox = document.createElement('div');
-addBox.classList.add('add-box');
+// ========================================
+// MAIN CONTAINER
+// ========================================
 
-//input field
-let studentInp = document.createElement('input');
-studentInp.placeholder = 'Student name';
-studentInp.classList.add('add-box__input');
+const app = getElement('main', 'app');
 
-//buttons of adding to houses
-let frBtn = getButton('Forest Rangers', 'add-box__btn');
-let ggBtn = getButton('Green Guardians', 'add-box__btn');
-let skBtn = getButton('Sun Keepers', 'add-box__btn');
-let wpBtn = getButton('Water Protectors', 'add-box__btn');
+// ========================================
+// PAGE HEADER
+// ========================================
 
-//get student item
-function getStudent(name) {
-  let studentItem = document.createElement('li');
-  studentItem.classList.add('student-item');
+const header = getElement('header', 'header');
 
-  let nameSpan = document.createElement('span');
-  nameSpan.textContent = name;
+const schoolLabel = getElement(
+  'p',
+  'school-label',
+  'INTERNATIONAL SCHOOL OF PHUKET',
+);
 
-  let actionsBox = document.createElement('div');
-  actionsBox.classList.add('student-item__actions');
+const title = getElement('h1', 'title', 'Eco Houses Cup');
 
-  let editBtn = getButton('Edit', 'student-item__btn');
-  editBtn.onclick = function () {
-    let newName = prompt('new name', nameSpan.textContent);
-    nameSpan.textContent = `${newName}`;
-  };
+const subtitle = getElement(
+  'p',
+  'subtitle',
+  'Every action makes a difference!',
+);
 
-  let removeBtn = getButton('Delete', 'student-item__btn');
-  removeBtn.onclick = function () {
-    studentItem.remove();
-  };
+header.append(schoolLabel, title, subtitle);
 
-  let moveBtn = getButton('Move', 'student-item__btn');
-  moveBtn.onclick = function () {
-    let house = prompt('Move to:Forest, Green, Sun, Water');
-    if (house === 'Forest') {
-      frList.append(studentItem);
-    }
-    if (house === 'Green') {
-      ggList.append(studentItem);
-    }
-    if (house === 'Sun') {
-      skList.append(studentItem);
-    }
-    if (house === 'Water') {
-      wpList.append(studentItem);
-    }
-  };
+// ========================================
+// HOUSES CONTAINER
+// ========================================
 
-  actionsBox.append(editBtn, removeBtn, moveBtn);
-  studentItem.append(nameSpan, actionsBox);
+const housesBlock = getElement('section', 'houses-box');
 
-  return studentItem;
+const houseCards = Object.create(null);
+
+// ========================================
+// CREATE LIQUID
+// ========================================
+
+function getLiquid() {
+  const liquid = getElement('div', 'house-liquid');
+
+  liquid.setAttribute('aria-hidden', 'true');
+
+  const waveFront = getElement('div', 'liquid-wave liquid-wave-front');
+
+  const waveBack = getElement('div', 'liquid-wave liquid-wave-back');
+
+  liquid.append(waveBack, waveFront);
+
+  // Create animated bubbles
+
+  for (let i = 0; i < 8; i++) {
+    const bubble = getElement('span', 'bubble');
+
+    const size = Math.random() * 14 + 6;
+
+    bubble.style.width = `${size}px`;
+    bubble.style.height = `${size}px`;
+
+    bubble.style.left = `${Math.random() * 90 + 5}%`;
+
+    bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
+
+    bubble.style.animationDelay = `${-Math.random() * 10}s`;
+
+    liquid.append(bubble);
+  }
+
+  return liquid;
 }
 
-//houses block
-let housesBlock = document.createElement('div');
-housesBlock.classList.add('houses-box');
+// ========================================
+// CREATE HOUSE CARD
+// ========================================
 
-let frList = document.createElement('ul');
-frList.classList.add('list', 'list_forest');
+function getHouseCard(house) {
+  const card = getElement('article', `house-card ${house.className}`);
 
-let ggList = document.createElement('ul');
-ggList.classList.add('list', 'list_green');
+  // LIQUID BACKGROUND
 
-let skList = document.createElement('ul');
-skList.classList.add('list', 'list_sun');
+  const liquid = getLiquid();
 
-let wpList = document.createElement('ul');
-wpList.classList.add('list', 'list_water');
+  // CARD CONTENT
 
-// add action to houses buttons
-frBtn.onclick = function () {
-  let name = studentInp.value;
+  const content = getElement('div', 'house-content');
 
-  let newStudent = getStudent(name);
-  frList.append(newStudent);
+  // RANK
 
-  studentInp.value = '';
-};
+  const rank = getElement('div', 'house-rank', 'RANK —');
 
-ggBtn.onclick = function () {
-  let name = studentInp.value;
+  // LOGO
 
-  let newStudent = getStudent(name);
-  ggList.append(newStudent);
+  const logoBox = getElement('div', 'house-logo-box');
 
-  studentInp.value = '';
-};
+  const logo = document.createElement('img');
 
-skBtn.onclick = function () {
-  let name = studentInp.value;
+  logo.src = house.image;
+  logo.alt = house.name;
+  logo.className = 'house-logo';
 
-  let newStudent = getStudent(name);
-  skList.append(newStudent);
+  logoBox.append(logo);
 
-  studentInp.value = '';
-};
+  // HOUSE NAME
 
-wpBtn.onclick = function () {
-  let name = studentInp.value;
+  const name = getElement('h2', 'house-name', house.name);
 
-  let newStudent = getStudent(name);
-  wpList.append(newStudent);
+  // ECO POINTS
 
-  studentInp.value = '';
-};
+  const pointsBox = getElement('div', 'points-box');
 
-//points box
-let pointsBox = document.createElement('div');
-pointsBox.classList.add('add-box');
+  const points = getElement('div', 'house-points', '—');
 
-//input field
-let pointsInp = document.createElement('input');
-pointsInp.placeholder = 'Add House points';
-pointsInp.classList.add('add-box__input');
+  const pointsLabel = getElement('p', 'points-label', 'ECO POINTS');
 
-//buttons of adding to houses
-let forestPoints = 0;
-let greenPoints = 0;
-let sunPoints = 0;
-let waterPoints = 0;
+  pointsBox.append(points, pointsLabel);
 
-let pfrBtn = getButton('Forest Rangers: 0', 'add-box__btn');
-pfrBtn.onclick = function () {
-  let points = Number(pointsInp.value);
-  forestPoints += points;
-  pfrBtn.textContent = `Forest Rangers: ${forestPoints}`;
-  pointsInp.value = '';
-};
+  // HOUSE STATISTICS
 
-let pggBtn = getButton('Green Guardians: 0', 'add-box__btn');
-pggBtn.onclick = function () {
-  let points = Number(pointsInp.value);
-  greenPoints += points;
-  pggBtn.textContent = `Green Guardians: ${greenPoints}`;
-  pointsInp.value = '';
-};
+  const stats = getElement('div', 'house-stats');
 
-let pskBtn = getButton('Sun Keepers: 0', 'add-box__btn');
-pskBtn.onclick = function () {
-  let points = Number(pointsInp.value);
-  sunPoints += points;
-  pskBtn.textContent = `Forest Rangers: ${sunPoints}`;
-  pointsInp.value = '';
-};
+  // WEEKLY POINTS
 
-let pwpBtn = getButton('Water Protectors: 0', 'add-box__btn');
-pwpBtn.onclick = function () {
-  let points = Number(pointsInp.value);
-  waterPoints += points;
-  pwpBtn.textContent = `Water Protectors: ${waterPoints}`;
-  pointsInp.value = '';
-};
+  const weeklyBox = getElement('div', 'stat-box');
 
-housesBlock.append(frList, ggList, skList, wpList);
-pointsBox.append(pointsInp, pfrBtn, pggBtn, pskBtn, pwpBtn);
-addBox.append(studentInp, frBtn, ggBtn, skBtn, wpBtn);
-document.body.append(addBox, housesBlock, pointsBox);
+  const weekly = getElement('div', 'stat-value weekly-points', '—');
+
+  const weeklyLabel = getElement('p', 'stat-label', 'THIS WEEK');
+
+  weeklyBox.append(weekly, weeklyLabel);
+
+  // NUMBER OF STUDENTS
+
+  const studentsBox = getElement('div', 'stat-box');
+
+  const students = getElement('div', 'stat-value house-students', '—');
+
+  const studentsLabel = getElement('p', 'stat-label', 'STUDENTS');
+
+  studentsBox.append(students, studentsLabel);
+
+  stats.append(weeklyBox, studentsBox);
+
+  // ADD CONTENT
+
+  content.append(rank, logoBox, name, pointsBox, stats);
+
+  card.append(liquid, content);
+
+  // SAVE ELEMENT REFERENCES
+
+  houseCards[house.name] = {
+    card,
+    rank,
+    points,
+    weekly,
+    students,
+    liquid,
+  };
+
+  return card;
+}
+
+// ========================================
+// CREATE FOUR HOUSE CARDS
+// ========================================
+
+for (const house of houses) {
+  const card = getHouseCard(house);
+
+  housesBlock.append(card);
+}
+
+// ========================================
+// PAGE FOOTER
+// ========================================
+
+const footer = getElement('footer', 'footer');
+
+const statusBox = getElement('div', 'status-box');
+
+const statusDot = getElement('span', 'status-dot loading');
+
+const status = getElement(
+  'p',
+  'sync-status',
+  'Connecting to Google Classroom...',
+);
+
+status.setAttribute('role', 'status');
+
+statusBox.append(statusDot, status);
+
+// AUTO UPDATE INFORMATION
+
+const autoUpdateInfo = getElement(
+  'p',
+  'auto-update-info',
+  'Automatically synchronised with Google Classroom',
+);
+
+// REFRESH BUTTON
+
+const refreshBtn = getElement('button', 'refresh-btn', '↻ Refresh data');
+
+refreshBtn.type = 'button';
+
+refreshBtn.addEventListener('click', loadEcoPoints);
+
+footer.append(statusBox, autoUpdateInfo, refreshBtn);
+
+// ========================================
+// BUILD PAGE
+// ========================================
+
+app.append(header, housesBlock, footer);
+
+document.body.append(app);
+
+// ========================================
+// FORMAT POINTS
+// ========================================
+
+function formatPoints(value) {
+  return Number(value).toLocaleString('en-GB', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+}
+
+// ========================================
+// FORMAT WEEKLY POINTS
+// ========================================
+
+function formatWeeklyPoints(value) {
+  if (value === null || value === undefined || value === '') {
+    return '—';
+  }
+
+  const number = Number(value);
+
+  if (number > 0) {
+    return `+${formatPoints(number)}`;
+  }
+
+  return formatPoints(number);
+}
+
+// ========================================
+// VALIDATE API DATA
+// ========================================
+
+function validateData(data) {
+  if (!data || !Array.isArray(data.houses)) {
+    throw new Error('Invalid API response.');
+  }
+
+  if (data.houses.length !== 4) {
+    throw new Error('Expected four Eco Houses.');
+  }
+
+  const receivedNames = new Set();
+
+  for (const house of data.houses) {
+    if (!Object.prototype.hasOwnProperty.call(houseCards, house.name)) {
+      throw new Error('Unknown Eco House: ' + house.name);
+    }
+
+    if (receivedNames.has(house.name)) {
+      throw new Error('Duplicate Eco House.');
+    }
+
+    receivedNames.add(house.name);
+
+    if (!Number.isFinite(house.totalPoints)) {
+      throw new Error('Invalid Eco Points.');
+    }
+
+    if (!Number.isInteger(house.rank) || house.rank < 1 || house.rank > 4) {
+      throw new Error('Invalid house rank.');
+    }
+
+    if (!Number.isInteger(house.students) || house.students < 0) {
+      throw new Error('Invalid student count.');
+    }
+
+    if (
+      house.weeklyPoints !== null &&
+      house.weeklyPoints !== undefined &&
+      house.weeklyPoints !== '' &&
+      !Number.isFinite(house.weeklyPoints)
+    ) {
+      throw new Error('Invalid weekly points.');
+    }
+  }
+}
+
+// ========================================
+// LOAD GOOGLE SHEETS DATA
+// ========================================
+
+let isLoading = false;
+
+async function loadEcoPoints() {
+  if (isLoading) return;
+
+  isLoading = true;
+
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = 'Updating...';
+
+  statusDot.className = 'status-dot loading';
+
+  status.textContent = 'Updating Eco Houses data...';
+
+  try {
+    if (API_URL === 'YOUR_WEB_APP_URL') {
+      throw new Error('Google Apps Script URL is not configured.');
+    }
+
+    const response = await fetch(API_URL, {
+      method: 'GET',
+      cache: 'no-store',
+      redirect: 'follow',
+    });
+
+    if (!response.ok) {
+      throw new Error('HTTP error: ' + response.status);
+    }
+
+    const data = await response.json();
+
+    validateData(data);
+
+    // FIND THE LEADING HOUSE
+
+    const maxPoints = Math.max(
+      0,
+      ...data.houses.map((house) => house.totalPoints),
+    );
+
+    // UPDATE ALL HOUSE CARDS
+
+    for (const house of data.houses) {
+      const elements = houseCards[house.name];
+
+      // RANK
+
+      elements.rank.textContent = `RANK #${house.rank}`;
+
+      // ECO POINTS
+
+      elements.points.textContent = formatPoints(house.totalPoints);
+
+      // NUMBER OF STUDENTS
+
+      elements.students.textContent = house.students;
+
+      // WEEKLY POINTS
+
+      elements.weekly.textContent = formatWeeklyPoints(house.weeklyPoints);
+
+      elements.weekly.classList.toggle('negative', house.weeklyPoints < 0);
+
+      elements.weekly.classList.toggle('positive', house.weeklyPoints > 0);
+
+      // LIQUID LEVEL
+
+      let fillLevel = 0;
+
+      if (maxPoints > 0) {
+        fillLevel = (house.totalPoints / maxPoints) * 100;
+      }
+
+      fillLevel = Math.max(0, Math.min(100, fillLevel));
+
+      elements.liquid.style.height = `${fillLevel}%`;
+
+      elements.liquid.classList.toggle('empty', fillLevel === 0);
+
+      // HIGHLIGHT THE LEADING HOUSE
+
+      elements.card.classList.toggle(
+        'house-leader',
+        house.rank === 1 && house.totalPoints > 0,
+      );
+    }
+
+    // SUCCESS STATUS
+
+    statusDot.className = 'status-dot online';
+
+    status.textContent = `Last updated: ${data.lastUpdated || 'Not available'}`;
+  } catch (error) {
+    console.error('Eco Houses API error:', error);
+
+    statusDot.className = 'status-dot offline';
+
+    status.textContent = 'Unable to update data. Please try again.';
+  } finally {
+    isLoading = false;
+
+    refreshBtn.disabled = false;
+
+    refreshBtn.textContent = '↻ Refresh data';
+  }
+}
+
+// ========================================
+// INITIAL LOAD
+// ========================================
+
+loadEcoPoints();
+
+// ========================================
+// AUTOMATIC REFRESH EVERY 5 MINUTES
+// ========================================
+
+setInterval(loadEcoPoints, REFRESH_INTERVAL);
