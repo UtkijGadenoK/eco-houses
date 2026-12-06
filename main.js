@@ -2,7 +2,7 @@
 // GOOGLE APPS SCRIPT API
 // ========================================
 
-const API_URL = 'YOUR_WEB_APP_URL';
+const API_URL = "./data.json";
 
 const REFRESH_INTERVAL = 300000;
 
