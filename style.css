@@ -1369,3 +1369,306 @@ body {
     animation: none;
   }
 }
+
+
+/* ========================================
+   ECO CHAMPION POPUP
+======================================== */
+
+.champion-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(15, 30, 20, 0.75);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.champion-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* CHAMPION CARD */
+
+.champion-card {
+  position: relative;
+  z-index: 2;
+
+  width: min(460px, 95vw);
+  max-height: 94dvh;
+
+  overflow-y: auto;
+
+  padding: clamp(15px, 3vh, 35px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 1vh;
+
+  text-align: center;
+
+  border: 3px solid #D4AF37;
+  border-radius: 32px;
+
+  background: radial-gradient(
+    ellipse at top,
+    #fff7d6,
+    #ffffff 65%
+  );
+
+  box-shadow:
+    0 0 60px rgba(212, 175, 55, 0.5),
+    0 20px 80px rgba(0, 0, 0, 0.35);
+
+  transform: scale(0.65) translateY(30px);
+
+  transition: transform 0.8s
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.champion-overlay.active .champion-card {
+  transform: scale(1) translateY(0);
+}
+
+
+/* CLOSE BUTTON */
+
+.champion-close {
+  position: absolute;
+
+  top: 12px;
+  right: 16px;
+
+  border: none;
+  background: transparent;
+
+  color: #8B7950;
+  font-size: 28px;
+
+  cursor: pointer;
+}
+
+
+/* TROPHY */
+
+.champion-trophy {
+  font-size: clamp(35px, 7vh, 70px);
+
+  filter: drop-shadow(
+    0 5px 15px rgba(212, 175, 55, 0.5)
+  );
+}
+
+.champion-overlay.active .champion-trophy {
+  animation: championBounce 2s ease-in-out infinite;
+}
+
+@keyframes championBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+
+/* TITLE */
+
+.champion-title {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-weight: normal;
+
+  font-size: clamp(26px, 5vh, 48px);
+
+  text-transform: uppercase;
+
+  color: #315C2B;
+}
+
+
+/* STUDENT PHOTO */
+
+.champion-photo {
+  width: clamp(90px, 23vh, 210px);
+  aspect-ratio: 1;
+
+  object-fit: cover;
+  object-position: center;
+
+  margin: 1vh 0;
+
+  border: 5px solid #D4AF37;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 5px rgba(212, 175, 55, 0.15),
+    0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+.champion-photo[hidden],
+.champion-house-logo[hidden] {
+  display: none;
+}
+
+
+/* STUDENT NAME */
+
+.champion-name {
+  margin: 0;
+
+  font-family: var(--font-main);
+  font-size: clamp(20px, 3.5vh, 32px);
+  font-weight: 800;
+
+  color: #233E2B;
+}
+
+.champion-class {
+  margin: 0;
+
+  color: #647B68;
+  font-size: 14px;
+}
+
+
+/* ECO HOUSE */
+
+.champion-house {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  color: #315C2B;
+}
+
+.champion-house-logo {
+  width: 45px;
+  height: 45px;
+
+  object-fit: contain;
+}
+
+
+/* ECO POINTS */
+
+.champion-points {
+  font-family: var(--font-main);
+  font-size: clamp(35px, 7vh, 70px);
+  font-weight: 900;
+
+  line-height: 1;
+
+  color: #B58A12;
+}
+
+.champion-points-label {
+  margin: 0;
+
+  color: #92701E;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+
+/* MESSAGE */
+
+.champion-message {
+  margin: 1vh 0;
+
+  font-size: 12px;
+  font-style: italic;
+
+  color: #647B68;
+}
+
+
+/* CONGRATULATIONS BUTTON */
+
+.champion-button {
+  padding: 12px 30px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #315C2B,
+    #52734D
+  );
+
+  color: white;
+
+  font-family: var(--font-main);
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* CONFETTI */
+
+.champion-confetti {
+  position: absolute;
+  top: -20px;
+
+  z-index: 1;
+
+  width: 9px;
+  height: 14px;
+
+  border-radius: 2px;
+
+  pointer-events: none;
+
+  animation-name: championConfetti;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes championConfetti {
+  from {
+    transform:
+      translateY(-5vh)
+      rotate(0deg);
+
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      translateY(110vh)
+      rotate(720deg);
+
+    opacity: 0;
+  }
+}
