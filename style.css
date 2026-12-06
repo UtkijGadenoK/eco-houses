@@ -6,7 +6,7 @@
   --background: #edf3e8;
   --text-dark: #1b3828;
   --text-light: #647b68;
-  --forest: #166534;
+  --forest: #6F4E37;
   --green: #84cc16;
   --sun: #facc15;
   --water: #2563eb;
@@ -168,14 +168,14 @@ body {
 /* FOREST RANGERS */
 
 .list_forest {
-  --house-color: #166534;
-  --house-text: #12472a;
+  --house-color: #6F4E37;
+  --house-text: #3E2723;
 
-  --liquid-light: #9cd8a9;
-  --liquid-middle: #459d63;
-  --liquid-dark: #166534;
+  --liquid-light: #D7B899;
+  --liquid-middle: #B08968;
+  --liquid-dark: #6F4E37;
 
-  --house-glow: rgba(22, 101, 52, 0.35);
+  --house-glow: rgba(111, 78, 55, 0.35);
 }
 
 /* GREEN GUARDIANS */
