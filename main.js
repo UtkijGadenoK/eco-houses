@@ -566,6 +566,52 @@ function closeChampion() {
 }
 
 
+// ========================================
+// REVEAL ALL ECO CHAMPIONS
+// ========================================
+
+async function revealEcoChampions(champions) {
+
+  if (
+    !Array.isArray(champions) ||
+    champions.length === 0
+  ) {
+    return;
+  }
+
+  const validChampions = champions.filter(
+
+    student =>
+      student &&
+      student.name &&
+      Number.isFinite(student.points) &&
+      student.points > 0
+
+  );
+
+  if (validChampions.length === 0) {
+    return;
+  }
+
+  status.textContent =
+    "Revealing our Eco Champion...";
+
+  await sleep(CHAMPION_DELAY);
+
+  for (const student of validChampions) {
+
+    await new Promise(resolve => {
+
+      championResolve = resolve;
+
+      showChampion(student);
+
+    });
+
+    await sleep(700);
+  }
+}
+
 
 // CONFETTI
 
