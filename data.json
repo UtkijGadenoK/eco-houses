@@ -1,6 +1,6 @@
 {
   "school": "ISP",
-  "lastUpdated": "06 Dec 2026 16:53",
+  "lastUpdated": "06 Dec 2026 21:01",
   "houses": [
     {
       "rank": 1,
@@ -29,6 +29,15 @@
       "students": 67,
       "totalPoints": 95,
       "weeklyPoints": null
+    }
+  ],
+  "champions": [
+    {
+      "name": "Boris Bychikhin",
+      "className": "MP2 CRABS",
+      "house": "Water Protectors",
+      "points": 47,
+      "photo": "https://lh3.googleusercontent.com/a/ACg8ocLFOCYdRdbie9L58VsS5eQbvC1QtEMw-pkU_NkcX1jWTuVD_A=mo"
     }
   ]
 }
