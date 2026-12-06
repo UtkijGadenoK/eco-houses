@@ -613,6 +613,42 @@ async function revealEcoChampions(champions) {
 }
 
 
+// ========================================
+// CHAMPION POPUP CONTROLS
+// ========================================
+
+championClose.addEventListener(
+  "click",
+  closeChampion
+);
+
+championButton.addEventListener(
+  "click",
+  closeChampion
+);
+
+championOverlay.addEventListener(
+  "click",
+  event => {
+    if (event.target === championOverlay) {
+      closeChampion();
+    }
+  }
+);
+
+document.addEventListener(
+  "keydown",
+  event => {
+    if (
+      event.key === "Escape" &&
+      championOverlay.classList.contains("active")
+    ) {
+      closeChampion();
+    }
+  }
+);
+
+
 // CONFETTI
 
 function createChampionConfetti() {
