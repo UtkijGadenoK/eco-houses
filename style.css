@@ -1411,8 +1411,7 @@ body {
   position: relative;
   z-index: 2;
 
-  width: min(460px, 95vw);
-  max-height: 94dvh;
+  width: min(650px, 95vw);  max-height: 94dvh;
 
   overflow-y: auto;
 
