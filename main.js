@@ -922,18 +922,14 @@ async function loadEcoPoints() {
   isLoading = true;
 
   refreshBtn.disabled = true;
-
   refreshBtn.textContent = "Updating...";
 
-  statusDot.className =
-    "status-dot loading";
+  statusDot.className = "status-dot loading";
 
   status.textContent =
     "Loading Eco Houses data...";
 
   try {
-
-    // GET DATA FROM GITHUB
 
     const response = await fetch(
       API_URL,
@@ -944,36 +940,59 @@ async function loadEcoPoints() {
     );
 
     if (!response.ok) {
-
       throw new Error(
         "HTTP error: " + response.status
       );
     }
 
-    cconst data = await response.json();
+    const data = await response.json();
 
-validateData(data);
-
-
-// ANIMATED HOUSE REVEAL
-
-await animateEcoHouses(data);
+    validateData(data);
 
 
-// ECO CHAMPION CELEBRATION
+    // ANIMATED HOUSE REVEAL
 
-await revealEcoChampions(data.champions);
+    await animateEcoHouses(data);
 
 
-// SUCCESS STATUS
+    // ECO CHAMPION CELEBRATION
 
-statusDot.className =
-  "status-dot online";
+    await revealEcoChampions(data.champions);
 
-status.textContent =
-  `Last updated: ${
-    data.lastUpdated || "Not available"
-  }`;
+
+    // SUCCESS STATUS
+
+    statusDot.className =
+      "status-dot online";
+
+    status.textContent =
+      `Last updated: ${
+        data.lastUpdated || "Not available"
+      }`;
+
+  } catch (error) {
+
+    console.error(
+      "Eco Houses API error:",
+      error
+    );
+
+    statusDot.className =
+      "status-dot offline";
+
+    status.textContent =
+      "Unable to update data. Please try again.";
+
+  } finally {
+
+    isLoading = false;
+
+    refreshBtn.disabled = false;
+
+    refreshBtn.textContent =
+      "↻ Refresh data";
+  }
+}
 
 
 // ========================================
@@ -982,8 +1001,13 @@ status.textContent =
 
 loadEcoPoints();
 
+
 // ========================================
 // AUTOMATIC REFRESH EVERY 5 MINUTES
 // ========================================
 
-setInterval(loadEcoPoints, REFRESH_INTERVAL);
+setInterval(
+  loadEcoPoints,
+  REFRESH_INTERVAL
+);
+
