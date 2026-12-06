@@ -1,6 +1,6 @@
 {
   "school": "ISP",
-  "lastUpdated": "06 Dec 2026 16:50",
+  "lastUpdated": "06 Dec 2026 16:53",
   "houses": [
     {
       "rank": 1,
@@ -13,7 +13,7 @@
       "rank": 2,
       "name": "Sun Keepers",
       "students": 74,
-      "totalPoints": 158,
+      "totalPoints": 169.11,
       "weeklyPoints": null
     },
     {
