@@ -61,6 +61,12 @@ const app = getElement('main', 'app');
 
 const header = getElement('header', 'header');
 
+const schoolLogo = document.createElement("img");
+
+schoolLogo.src = "img/ISP LOGO.png";
+schoolLogo.alt = "ISP School Logo";
+schoolLogo.className = "school-logo";
+
 const schoolLabel = getElement(
   'p',
   'school-label',
@@ -75,7 +81,12 @@ const subtitle = getElement(
   'Every action makes a difference!',
 );
 
-header.append(schoolLabel, title, subtitle);
+header.append(
+  schoolLogo,
+  schoolLabel,
+  title,
+  subtitle
+);
 
 // ========================================
 // HOUSES CONTAINER
