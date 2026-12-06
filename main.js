@@ -355,116 +355,335 @@ function validateData(data) {
   }
 }
 
+
+// ========================================
+// ANIMATED ECO HOUSES REVEAL
+// ========================================
+
+const ANIMATION_DURATION = 5000;
+const RESET_DELAY = 700;
+const RANK_DELAY = 250;
+
+
+function sleep(ms) {
+  return new Promise(resolve => {
+    setTimeout(resolve, ms);
+  });
+}
+
+
+// SMOOTH ANIMATION CURVE
+
+function easeInOutCubic(t) {
+
+  return t < 0.5
+    ? 4 * t * t * t
+    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+
+// REVEAL ECO POINTS
+
+async function animateEcoHouses(data) {
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const maxPoints = Math.max(
+    0,
+    ...data.houses.map(
+      house => house.totalPoints
+    )
+  );
+
+
+  // RESET ALL CARDS
+
+  for (const house of data.houses) {
+
+    const elements = houseCards[house.name];
+
+    elements.card.classList.remove(
+      "house-leader",
+      "rank-revealed",
+      "points-counting"
+    );
+
+    elements.rank.textContent = "RANK ?";
+
+    elements.points.textContent = "0";
+
+    elements.weekly.textContent =
+      house.weeklyPoints == null
+        ? "—"
+        : "0";
+
+    elements.students.textContent =
+      house.students;
+
+    elements.liquid.classList.add(
+      "animated-liquid"
+    );
+
+    elements.liquid.classList.remove(
+      "empty"
+    );
+
+    elements.liquid.style.height = "0%";
+  }
+
+
+  status.textContent =
+    "Preparing Eco Houses results...";
+
+  if (!reduceMotion) {
+    await sleep(RESET_DELAY);
+  }
+
+
+  // ANIMATE LIQUID AND COUNTERS
+
+  status.textContent =
+    "Revealing Eco Houses points...";
+
+
+  await new Promise(resolve => {
+
+    let startTime = null;
+
+    function animate(timestamp) {
+
+      if (startTime === null) {
+        startTime = timestamp;
+      }
+
+      const elapsed = timestamp - startTime;
+
+      const progress = reduceMotion
+        ? 1
+        : Math.min(
+            elapsed / ANIMATION_DURATION,
+            1
+          );
+
+      const easedProgress =
+        easeInOutCubic(progress);
+
+
+      for (const house of data.houses) {
+
+        const elements =
+          houseCards[house.name];
+
+
+        // ECO POINTS COUNTER
+
+        const currentPoints =
+          house.totalPoints * easedProgress;
+
+        elements.points.textContent =
+          formatPoints(currentPoints);
+
+
+        // WEEKLY POINTS COUNTER
+
+        if (house.weeklyPoints != null) {
+
+          const currentWeekly =
+            house.weeklyPoints *
+            easedProgress;
+
+          elements.weekly.textContent =
+            formatWeeklyPoints(
+              currentWeekly
+            );
+        }
+
+
+        // LIQUID LEVEL
+
+        const targetFill = maxPoints > 0
+          ? Math.max(
+              0,
+              Math.min(
+                100,
+                house.totalPoints /
+                maxPoints * 100
+              )
+            )
+          : 0;
+
+        const currentFill =
+          targetFill * easedProgress;
+
+        elements.liquid.style.height =
+          `${currentFill}%`;
+
+        elements.liquid.classList.toggle(
+          "empty",
+          currentFill === 0
+        );
+      }
+
+
+      if (progress < 1) {
+
+        requestAnimationFrame(animate);
+
+      } else {
+
+        resolve();
+      }
+    }
+
+    requestAnimationFrame(animate);
+  });
+
+// ========================================
+// REVEAL RANKS FROM LAST TO FIRST
+// ========================================
+  const rankedHouses = [...data.houses]
+    .sort((a, b) => b.rank - a.rank);
+
+  status.textContent =
+    "Revealing house rankings...";
+
+
+  for (const house of rankedHouses) {
+
+    const elements =
+      houseCards[house.name];
+
+    elements.rank.textContent =
+      `RANK #${house.rank}`;
+
+    elements.card.classList.add(
+      "rank-revealed"
+    );
+
+    elements.weekly.classList.toggle(
+      "positive",
+      house.weeklyPoints > 0
+    );
+
+    elements.weekly.classList.toggle(
+      "negative",
+      house.weeklyPoints < 0
+    );
+
+    elements.liquid.classList.remove(
+      "animated-liquid"
+    );
+
+
+    // HIGHLIGHT WINNER
+
+    if (
+      house.rank === 1 &&
+      house.totalPoints > 0
+    ) {
+
+      elements.card.classList.add(
+        "house-leader"
+      );
+    }
+
+    if (!reduceMotion) {
+      await sleep(RANK_DELAY);
+    }
+  }
+}
+
+
 // ========================================
 // LOAD GOOGLE SHEETS DATA
 // ========================================
 
 let isLoading = false;
 
+
+let isLoading = false;
+
 async function loadEcoPoints() {
+
   if (isLoading) return;
 
   isLoading = true;
 
   refreshBtn.disabled = true;
-  refreshBtn.textContent = 'Updating...';
 
-  statusDot.className = 'status-dot loading';
+  refreshBtn.textContent = "Updating...";
 
-  status.textContent = 'Updating Eco Houses data...';
+  statusDot.className =
+    "status-dot loading";
+
+  status.textContent =
+    "Loading Eco Houses data...";
 
   try {
-    if (API_URL === 'YOUR_WEB_APP_URL') {
-      throw new Error('Google Apps Script URL is not configured.');
-    }
 
-    const response = await fetch(API_URL, {
-      method: 'GET',
-      cache: 'no-store',
-      redirect: 'follow',
-    });
+    // GET DATA FROM GITHUB
+
+    const response = await fetch(
+      API_URL,
+      {
+        method: "GET",
+        cache: "no-store"
+      }
+    );
 
     if (!response.ok) {
-      throw new Error('HTTP error: ' + response.status);
+
+      throw new Error(
+        "HTTP error: " + response.status
+      );
     }
 
     const data = await response.json();
 
     validateData(data);
 
-    // FIND THE LEADING HOUSE
 
-    const maxPoints = Math.max(
-      0,
-      ...data.houses.map((house) => house.totalPoints),
-    );
+    // START ANIMATED REVEAL
 
-    // UPDATE ALL HOUSE CARDS
+    await animateEcoHouses(data);
 
-    for (const house of data.houses) {
-      const elements = houseCards[house.name];
-
-      // RANK
-
-      elements.rank.textContent = `RANK #${house.rank}`;
-
-      // ECO POINTS
-
-      elements.points.textContent = formatPoints(house.totalPoints);
-
-      // NUMBER OF STUDENTS
-
-      elements.students.textContent = house.students;
-
-      // WEEKLY POINTS
-
-      elements.weekly.textContent = formatWeeklyPoints(house.weeklyPoints);
-
-      elements.weekly.classList.toggle('negative', house.weeklyPoints < 0);
-
-      elements.weekly.classList.toggle('positive', house.weeklyPoints > 0);
-
-      // LIQUID LEVEL
-
-      let fillLevel = 0;
-
-      if (maxPoints > 0) {
-        fillLevel = (house.totalPoints / maxPoints) * 100;
-      }
-
-      fillLevel = Math.max(0, Math.min(100, fillLevel));
-
-      elements.liquid.style.height = `${fillLevel}%`;
-
-      elements.liquid.classList.toggle('empty', fillLevel === 0);
-
-      // HIGHLIGHT THE LEADING HOUSE
-
-      elements.card.classList.toggle(
-        'house-leader',
-        house.rank === 1 && house.totalPoints > 0,
-      );
-    }
 
     // SUCCESS STATUS
 
-    statusDot.className = 'status-dot online';
+    statusDot.className =
+      "status-dot online";
 
-    status.textContent = `Last updated: ${data.lastUpdated || 'Not available'}`;
+    status.textContent =
+      `Last updated: ${
+        data.lastUpdated || "Not available"
+      }`;
+
   } catch (error) {
-    console.error('Eco Houses API error:', error);
 
-    statusDot.className = 'status-dot offline';
+    console.error(
+      "Eco Houses API error:",
+      error
+    );
 
-    status.textContent = 'Unable to update data. Please try again.';
+    statusDot.className =
+      "status-dot offline";
+
+    status.textContent =
+      "Unable to update data. Please try again.";
+
   } finally {
+
     isLoading = false;
 
     refreshBtn.disabled = false;
 
-    refreshBtn.textContent = '↻ Refresh data';
+    refreshBtn.textContent =
+      "↻ Refresh data";
   }
 }
+
 
 // ========================================
 // INITIAL LOAD
