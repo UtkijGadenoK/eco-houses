@@ -365,7 +365,7 @@ function validateData(data) {
 // ========================================
 
 const CHAMPION_DURATION = 15000;
-const CHAMPION_DELAY = 0;
+const CHAMPION_DELAY = 1000;
 
 let championTimer;
 let championResolve = null;
