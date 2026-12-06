@@ -361,6 +361,277 @@ function validateData(data) {
 
 
 // ========================================
+// ECO CHAMPION POPUP
+// ========================================
+
+let championTimer;
+
+const championOverlay = getElement(
+  "div",
+  "champion-overlay"
+);
+
+const championCard = getElement(
+  "div",
+  "champion-card"
+);
+
+championCard.setAttribute("role", "dialog");
+championCard.setAttribute("aria-modal", "true");
+championCard.setAttribute("aria-label", "Eco Champion");
+
+const championClose = getElement(
+  "button",
+  "champion-close",
+  "×"
+);
+
+championClose.setAttribute("aria-label", "Close");
+
+const championTrophy = getElement(
+  "div",
+  "champion-trophy",
+  "🏆"
+);
+
+const championTitle = getElement(
+  "h2",
+  "champion-title",
+  "Eco Champion"
+);
+
+const championPhoto = document.createElement("img");
+
+championPhoto.className = "champion-photo";
+
+const championName = getElement(
+  "h3",
+  "champion-name"
+);
+
+const championClass = getElement(
+  "p",
+  "champion-class"
+);
+
+const championHouse = getElement(
+  "div",
+  "champion-house"
+);
+
+const championHouseLogo = document.createElement("img");
+
+championHouseLogo.className =
+  "champion-house-logo";
+
+const championHouseName = getElement(
+  "span",
+  "champion-house-name"
+);
+
+championHouse.append(
+  championHouseLogo,
+  championHouseName
+);
+
+const championPoints = getElement(
+  "div",
+  "champion-points"
+);
+
+const championPointsLabel = getElement(
+  "p",
+  "champion-points-label",
+  "ECO POINTS"
+);
+
+const championMessage = getElement(
+  "p",
+  "champion-message",
+  "Small actions. Big impact. Inspiring change."
+);
+
+const championButton = getElement(
+  "button",
+  "champion-button",
+  "Congratulations!"
+);
+
+championCard.append(
+  championClose,
+  championTrophy,
+  championTitle,
+  championPhoto,
+  championName,
+  championClass,
+  championHouse,
+  championPoints,
+  championPointsLabel,
+  championMessage,
+  championButton
+);
+
+championOverlay.append(championCard);
+
+document.body.append(championOverlay);
+
+
+// SHOW CHAMPION
+
+function showChampion(student) {
+
+  if (!student || !student.name) return;
+
+  clearTimeout(championTimer);
+
+  championName.textContent = student.name;
+
+  championClass.textContent =
+    student.className || "";
+
+  championPhoto.hidden = !student.photo;
+
+  championPhoto.onerror = () => {
+    championPhoto.hidden = true;
+  };
+
+  if (student.photo) {
+    championPhoto.src = student.photo;
+    championPhoto.alt = student.name;
+  } else {
+    championPhoto.removeAttribute("src");
+  }
+
+  championHouseName.textContent =
+    student.house || "";
+
+  championPoints.textContent =
+    formatPoints(student.points);
+
+  const house = houses.find(
+    h => h.name === student.house
+  );
+
+  championHouseLogo.hidden = !house;
+
+  if (house) {
+    championHouseLogo.src = house.image;
+    championHouseLogo.alt = house.name;
+  }
+
+  championOverlay.classList.add("active");
+
+  championClose.focus();
+
+  createChampionConfetti();
+
+  championTimer = setTimeout(
+    closeChampion,
+    10000
+  );
+}
+
+
+// CLOSE CHAMPION
+
+function closeChampion() {
+
+  clearTimeout(championTimer);
+
+  championOverlay.classList.remove("active");
+
+  if (!refreshBtn.disabled) {
+    refreshBtn.focus();
+  }
+}
+
+championClose.addEventListener(
+  "click",
+  closeChampion
+);
+
+championButton.addEventListener(
+  "click",
+  closeChampion
+);
+
+championOverlay.addEventListener(
+  "click",
+  event => {
+    if (event.target === championOverlay) {
+      closeChampion();
+    }
+  }
+);
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.key === "Escape" &&
+      championOverlay.classList.contains("active")
+    ) {
+      closeChampion();
+    }
+  }
+);
+
+
+// CONFETTI
+
+function createChampionConfetti() {
+
+  championOverlay
+    .querySelectorAll(".champion-confetti")
+    .forEach(element => element.remove());
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) return;
+
+  const colors = [
+    "#D4AF37",
+    "#FACC15",
+    "#84CC16",
+    "#6F4E37",
+    "#FFFFFF"
+  ];
+
+  for (let i = 0; i < 70; i++) {
+
+    const particle = getElement(
+      "span",
+      "champion-confetti"
+    );
+
+    particle.style.left =
+      `${Math.random() * 100}%`;
+
+    particle.style.background =
+      colors[Math.floor(
+        Math.random() * colors.length
+      )];
+
+    particle.style.animationDuration =
+      `${3 + Math.random() * 4}s`;
+
+    particle.style.animationDelay =
+      `${Math.random() * 2}s`;
+
+    championOverlay.append(particle);
+
+    particle.addEventListener(
+      "animationend",
+      () => particle.remove()
+    );
+  }
+}
+
+
+// ========================================
 // ANIMATED ECO HOUSES REVEAL
 // ========================================
 
