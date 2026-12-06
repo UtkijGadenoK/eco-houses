@@ -11,6 +11,9 @@
 ======================================== */
 
 :root {
+  --font-main: "Montserrat", sans-serif;
+  --font-heading: "Checharda", serif;
+  
   --background: #edf3e8;
   --text-dark: #1b3828;
   --text-light: #647b68;
