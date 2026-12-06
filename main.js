@@ -1033,12 +1033,17 @@ async function loadEcoPoints() {
 
     // ANIMATED HOUSE REVEAL
 
-    await animateEcoHouses(data);
+await animateEcoHouses(data);
 
 
-    // ECO CHAMPION CELEBRATION
+// WINNING HOUSE CELEBRATION
 
-    await revealEcoChampions(data.champions);
+await celebrateWinningHouse(data);
+
+
+// ECO CHAMPION CELEBRATION
+
+await revealEcoChampions(data.champions);
 
 
     // SUCCESS STATUS
