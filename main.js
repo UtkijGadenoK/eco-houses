@@ -285,10 +285,7 @@ document.body.append(app);
 // ========================================
 
 function formatPoints(value) {
-  return Number(value).toLocaleString('en-GB', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
+  return Math.round(Number(value)).toLocaleString("en-GB");
 }
 
 // ========================================
