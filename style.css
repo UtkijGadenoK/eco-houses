@@ -1719,3 +1719,57 @@ body {
       0 20px 80px rgba(0, 0, 0, 0.35);
   }
 }
+
+
+/* CHAMPION RESPONSIVE FIX */
+
+.champion-overlay {
+  overflow: hidden;
+}
+
+.champion-card {
+  max-width: 100%;
+  max-height: calc(100dvh - 40px);
+  scrollbar-width: thin;
+}
+
+.champion-name {
+  overflow-wrap: anywhere;
+}
+
+@media (max-height: 650px) {
+
+  .champion-card {
+    padding: 15px;
+    gap: 5px;
+  }
+
+  .champion-photo {
+    width: clamp(80px, 22vh, 150px);
+  }
+
+  .champion-trophy {
+    font-size: 35px;
+  }
+
+  .champion-title {
+    font-size: 28px;
+  }
+
+  .champion-name {
+    font-size: 22px;
+  }
+
+  .champion-points {
+    font-size: 40px;
+  }
+
+  .champion-house-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .champion-message {
+    margin: 3px 0;
+  }
+}
