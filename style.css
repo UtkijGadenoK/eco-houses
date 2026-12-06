@@ -1136,3 +1136,41 @@ body {
 
 }
 
+/* ISP OFFICIAL TYPOGRAPHY */
+
+body {
+  font-family: var(--font-main);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.house-name {
+  font-family: var(--font-heading);
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.house-points {
+  font-family: var(--font-main);
+  font-weight: 900;
+}
+
+.stat-value {
+  font-family: var(--font-main);
+  font-weight: 800;
+}
+
+.house-rank,
+.school-label,
+.subtitle,
+.points-label,
+.stat-label,
+.sync-status,
+.auto-update-info,
+.refresh-btn {
+  font-family: var(--font-main);
+}
