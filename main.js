@@ -946,6 +946,51 @@ async function animateEcoHouses(data) {
 
 
 // ========================================
+// WINNING HOUSE CELEBRATION
+// ========================================
+
+const WINNER_DURATION = 5000;
+
+async function celebrateWinningHouse(data) {
+
+  const winners = data.houses.filter(
+    house =>
+      house.rank === 1 &&
+      house.totalPoints > 0
+  );
+
+  if (winners.length === 0) return;
+
+  const winnerNames = winners
+    .map(house => house.name)
+    .join(" & ");
+
+  status.textContent =
+    `🏆 Congratulations, ${winnerNames}!`;
+
+  housesBlock.classList.add("celebrating");
+
+  for (const house of winners) {
+
+    houseCards[house.name].card.classList.add(
+      "celebrating-winner"
+    );
+  }
+
+  await sleep(WINNER_DURATION);
+
+  for (const house of winners) {
+
+    houseCards[house.name].card.classList.remove(
+      "celebrating-winner"
+    );
+  }
+
+  housesBlock.classList.remove("celebrating");
+}
+
+
+// ========================================
 // LOAD GOOGLE SHEETS DATA
 // ========================================
 
