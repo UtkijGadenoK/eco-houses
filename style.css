@@ -1511,7 +1511,8 @@ body {
 /* STUDENT PHOTO */
 
 .champion-photo {
-  width: clamp(90px, 23vh, 210px);
+  width: clamp(120px, 28vh, 280px);
+  flex-shrink: 0;
   aspect-ratio: 1;
 
   object-fit: cover;
