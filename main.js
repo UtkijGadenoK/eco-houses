@@ -672,7 +672,7 @@ function createChampionConfetti() {
 
 const ANIMATION_DURATION = 8000;
 const RESET_DELAY = 1000;
-const RANK_DELAY = 5000;
+const RANK_DELAY = 3000;
 
 
 function sleep(ms) {
