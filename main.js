@@ -530,13 +530,14 @@ function showChampion(student) {
   createChampionConfetti();
 
   championTimer = setTimeout(
-    closeChampion,
-    10000
+  closeChampion,
+  CHAMPION_DURATION
   );
 }
 
 
 // CLOSE CHAMPION
+
 
 function closeChampion() {
 
@@ -544,42 +545,26 @@ function closeChampion() {
 
   championOverlay.classList.remove("active");
 
+  championOverlay
+    .querySelectorAll(".champion-confetti")
+    .forEach(element => element.remove());
+
+  if (championResolve) {
+
+    const resolve = championResolve;
+
+    championResolve = null;
+
+    resolve();
+  }
+
   if (!refreshBtn.disabled) {
+
     refreshBtn.focus();
+
   }
 }
 
-championClose.addEventListener(
-  "click",
-  closeChampion
-);
-
-championButton.addEventListener(
-  "click",
-  closeChampion
-);
-
-championOverlay.addEventListener(
-  "click",
-  event => {
-    if (event.target === championOverlay) {
-      closeChampion();
-    }
-  }
-);
-
-document.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key === "Escape" &&
-      championOverlay.classList.contains("active")
-    ) {
-      closeChampion();
-    }
-  }
-);
 
 
 // CONFETTI
