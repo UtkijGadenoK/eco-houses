@@ -602,9 +602,6 @@ async function animateEcoHouses(data) {
 
 let isLoading = false;
 
-
-let isLoading = false;
-
 async function loadEcoPoints() {
 
   if (isLoading) return;
