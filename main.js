@@ -426,9 +426,7 @@ async function animateEcoHouses(data) {
       "animated-liquid"
     );
 
-    elements.liquid.classList.remove(
-      "empty"
-    );
+    elements.liquid.classList.add("empty");
 
     elements.liquid.style.height = "0%";
   }
