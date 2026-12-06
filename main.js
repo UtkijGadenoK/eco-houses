@@ -950,60 +950,30 @@ async function loadEcoPoints() {
       );
     }
 
-    const data = await response.json();
+    cconst data = await response.json();
 
-    validateData(data);
-
-
-    // START ANIMATED REVEAL
-
-    await animateEcoHouses(data);
-
-    if (data.champion) {
-
-    if (!window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-    ).matches) {
-    await sleep(5000);
-    }
-
-  showChampion(data.champion);
-}
+validateData(data);
 
 
-    // SUCCESS STATUS
+// ANIMATED HOUSE REVEAL
 
-    statusDot.className =
-      "status-dot online";
+await animateEcoHouses(data);
 
-    status.textContent =
-      `Last updated: ${
-        data.lastUpdated || "Not available"
-      }`;
 
-  } catch (error) {
+// ECO CHAMPION CELEBRATION
 
-    console.error(
-      "Eco Houses API error:",
-      error
-    );
+await revealEcoChampions(data.champions);
 
-    statusDot.className =
-      "status-dot offline";
 
-    status.textContent =
-      "Unable to update data. Please try again.";
+// SUCCESS STATUS
 
-  } finally {
+statusDot.className =
+  "status-dot online";
 
-    isLoading = false;
-
-    refreshBtn.disabled = false;
-
-    refreshBtn.textContent =
-      "↻ Refresh data";
-  }
-}
+status.textContent =
+  `Last updated: ${
+    data.lastUpdated || "Not available"
+  }`;
 
 
 // ========================================
