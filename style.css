@@ -1340,3 +1340,10 @@ body {
 .house-liquid.empty {
   opacity: 0;
 }
+
+.house-card.house-leader:hover {
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.7),
+    0 0 30px rgba(212, 175, 55, 0.35),
+    0 15px 35px rgba(0, 0, 0, 0.12);
+}
