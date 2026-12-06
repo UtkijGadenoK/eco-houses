@@ -293,19 +293,23 @@ function formatPoints(value) {
 // ========================================
 
 function formatWeeklyPoints(value) {
-  if (value === null || value === undefined || value === '') {
-    return '—';
+
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return "—";
   }
 
-  const number = Number(value);
+  const number = Math.round(Number(value));
 
   if (number > 0) {
     return `+${formatPoints(number)}`;
   }
 
-  return formatPoints(number);
+  return formatPoints(number === 0 ? 0 : number);
 }
-
 // ========================================
 // VALIDATE API DATA
 // ========================================
@@ -360,9 +364,9 @@ function validateData(data) {
 // ANIMATED ECO HOUSES REVEAL
 // ========================================
 
-const ANIMATION_DURATION = 5000;
-const RESET_DELAY = 700;
-const RANK_DELAY = 250;
+const ANIMATION_DURATION = 8000;
+const RESET_DELAY = 1000;
+const RANK_DELAY = 5000;
 
 
 function sleep(ms) {
@@ -413,6 +417,11 @@ async function animateEcoHouses(data) {
     elements.rank.textContent = "RANK ?";
 
     elements.points.textContent = "0";
+
+    elements.weekly.classList.remove(
+      "positive",
+      "negative"
+    );
 
     elements.weekly.textContent =
       house.weeklyPoints == null
