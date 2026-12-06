@@ -1335,3 +1335,8 @@ body {
     animation: none;
   }
 }
+
+.house-liquid:not([style]),
+.house-liquid.empty {
+  opacity: 0;
+}
