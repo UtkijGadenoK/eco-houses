@@ -1773,3 +1773,76 @@ body {
     margin: 3px 0;
   }
 }
+
+
+/* ========================================
+   WINNING HOUSE CELEBRATION
+======================================== */
+
+.houses-box.celebrating .house-card:not(.house-leader) {
+  opacity: 0.4;
+  filter: saturate(0.5);
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+.house-card.celebrating-winner {
+  z-index: 10;
+
+  animation: winningHousePulse 1s ease-in-out 5;
+}
+
+@keyframes winningHousePulse {
+
+  0%, 100% {
+    transform: scale(1);
+
+    box-shadow:
+      0 0 0 3px rgba(212, 175, 55, 0.7),
+      0 0 25px rgba(212, 175, 55, 0.4);
+  }
+
+  50% {
+    transform: scale(1.035);
+
+    box-shadow:
+      0 0 0 5px rgba(212, 175, 55, 1),
+      0 0 60px rgba(212, 175, 55, 0.9),
+      0 0 100px rgba(212, 175, 55, 0.5);
+  }
+}
+
+
+/* PULSATING WINNER LOGO */
+
+.celebrating-winner .house-logo {
+  animation: winningLogoPulse 1s ease-in-out 5;
+}
+
+@keyframes winningLogoPulse {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+
+/* PULSATING WINNER RANK */
+
+.celebrating-winner .house-rank {
+  animation: winningRankPulse 1s ease-in-out 5;
+}
+
+@keyframes winningRankPulse {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
