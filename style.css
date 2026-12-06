@@ -1218,3 +1218,120 @@ body {
     margin-bottom: 15px;
   }
 }
+
+
+/* ========================================
+   ECO HOUSES REVEAL ANIMATION
+======================================== */
+
+
+/* SYNCHRONISE LIQUID WITH JS COUNTER */
+
+.house-liquid.animated-liquid {
+  transition: none;
+}
+
+
+/* POINTS COUNTER */
+
+.house-points {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* RANK REVEAL */
+
+.rank-revealed .house-rank {
+  animation: rankReveal 0.5s
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rankReveal {
+
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* WINNER CELEBRATION */
+
+.house-leader {
+  animation: winnerGlow 2s ease-out;
+}
+
+@keyframes winnerGlow {
+
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(212, 175, 55, 0);
+  }
+
+  35% {
+    box-shadow:
+      0 0 0 5px rgba(212, 175, 55, 0.9),
+      0 0 45px rgba(212, 175, 55, 0.8);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 3px rgba(212, 175, 55, 0.5),
+      0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(212, 175, 55, 0.7),
+      0 0 30px rgba(212, 175, 55, 0.35);
+  }
+}
+
+
+/* WINNER LOGO ANIMATION */
+
+.house-leader .house-logo {
+  animation: winnerLogo 0.8s ease-in-out;
+}
+
+@keyframes winnerLogo {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+
+/* LOADING BUTTON */
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rank-revealed .house-rank,
+  .house-leader,
+  .house-leader .house-logo {
+    animation: none;
+  }
+}
