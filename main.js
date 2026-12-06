@@ -364,7 +364,11 @@ function validateData(data) {
 // ECO CHAMPION POPUP
 // ========================================
 
+const CHAMPION_DURATION = 15000;
+const CHAMPION_DELAY = 1500;
+
 let championTimer;
+let championResolve = null;
 
 const championOverlay = getElement(
   "div",
