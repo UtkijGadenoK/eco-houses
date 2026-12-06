@@ -924,6 +924,17 @@ async function loadEcoPoints() {
 
     await animateEcoHouses(data);
 
+    if (data.champion) {
+
+    if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+    ).matches) {
+    await sleep(5000);
+    }
+
+  showChampion(data.champion);
+}
+
 
     // SUCCESS STATUS
 
