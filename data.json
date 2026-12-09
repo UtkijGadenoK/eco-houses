@@ -1,13 +1,13 @@
 {
   "school": "ISP",
-  "lastUpdated": "09 Dec 2026 08:37",
+  "lastUpdated": "09 Dec 2026 12:36",
   "houses": [
     {
       "rank": 1,
       "name": "Water Protectors",
       "students": 72,
-      "totalPoints": 218.33,
-      "weeklyPoints": 0
+      "totalPoints": 222.33,
+      "weeklyPoints": 4
     },
     {
       "rank": 2,
@@ -20,8 +20,8 @@
       "rank": 3,
       "name": "Green Guardians",
       "students": 67,
-      "totalPoints": 137.67,
-      "weeklyPoints": 0
+      "totalPoints": 139.67,
+      "weeklyPoints": 2
     },
     {
       "rank": 4,
@@ -36,7 +36,7 @@
       "name": "Boris Bychikhin",
       "className": "MP2 CRABS",
       "house": "Water Protectors",
-      "points": 47,
+      "points": 49,
       "photo": "https://lh3.googleusercontent.com/a/ACg8ocLFOCYdRdbie9L58VsS5eQbvC1QtEMw-pkU_NkcX1jWTuVD_A=mo"
     }
   ]
