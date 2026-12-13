@@ -1,18 +1,18 @@
 {
   "school": "ISP",
-  "lastUpdated": "12 Dec 2026 12:36",
+  "lastUpdated": "13 Dec 2026 12:36",
   "houses": [
     {
       "rank": 1,
       "name": "Water Protectors",
-      "students": 72,
-      "totalPoints": 222.33,
-      "weeklyPoints": 4
+      "students": 70,
+      "totalPoints": 221.33,
+      "weeklyPoints": 3
     },
     {
       "rank": 2,
       "name": "Sun Keepers",
-      "students": 74,
+      "students": 68,
       "totalPoints": 169.11,
       "weeklyPoints": 0
     },
